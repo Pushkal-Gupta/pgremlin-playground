@@ -74,6 +74,12 @@ uv run ruff check .
 
 The GitHub Actions workflow runs only when started by hand from the Actions tab.
 
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the setup and workflow, [AGENTS.md](AGENTS.md) the
+instructions and AI policy for coding agents, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) the
+code of conduct, and [SECURITY.md](SECURITY.md) how to report a vulnerability.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
