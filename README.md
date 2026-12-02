@@ -31,10 +31,11 @@ goblin fix Pushkal-Gupta/pgremlin-playground#N --remote upstream
 ```
 
 The GitHub App that `goblin app-create` makes is yours, on your account, and `goblin
-app-install` puts it only on your forks. When the run passes, your App opens the pull
-request as a draft in your fork, never in this repository. The policy pack copied above
-ships with this repository; for a project that has none, `goblin learn owner/name` drafts
-one. The steps are explained one by one under [Try pgremlin here](#try-pgremlin-here).
+app-install` puts it only on your forks. When the run passes and you confirm you have read
+and reviewed the change, your App opens the pull request as a draft in your fork, never in
+this repository. The policy pack copied above ships with this repository; for a project
+that has none, `goblin learn owner/name` drafts one. The steps are explained one by one
+under [Try pgremlin here](#try-pgremlin-here).
 
 It is also where the owner of PGoblin, Pushkal Gupta, keeps public evidence of what the
 bot does: the drafts it opens in forks of this repository show up on the issues they
@@ -117,8 +118,13 @@ curl -fsSL https://pgremlin.com/install.sh | sh
    `--remote upstream` bases the run on this repository's `main`, not your fork's.
 
    The run reads the issue, writes a test that fails on `main`, fixes the code, and runs
-   the checks and a blind review. When it passes, your bot opens the pull request as a
-   draft in your fork, never here, and GitHub shows a "mentioned this" line on the issue.
+   the checks and a blind review. When it passes, `goblin fix` asks you to confirm you
+   have read and reviewed the change; this repository welcomes AI help on conditions
+   (disclosure), so it asks here. If you say no, confirm later with `goblin consent ack
+   Pushkal-Gupta/pgremlin-playground#N` and open the draft with the `goblin draft` line it
+   prints. Once you confirm, your bot opens the pull request as a draft in your fork, never
+   here, and GitHub shows a "mentioned this" line on the issue. Projects that welcome AI
+   help with no conditions, and your own repositories, skip the confirmation.
    Approving and opening the draft can be separate steps: with `auto_draft = false` under
    `[publish]` in `goblin.toml`, nothing reaches your fork until you approve the bundle on
    your machine with `goblin approve` and open the draft with `goblin stage`.
