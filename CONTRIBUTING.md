@@ -28,8 +28,10 @@ same commands, but only when started by hand, so run them locally.
 
 ## How to work on an issue
 
-1. Pick an open issue and comment on it to say you are taking it. If someone has already
-   claimed it, or a pull request for it is open, pick another one.
+1. Pick one of the
+   [open good first issues](https://github.com/Pushkal-Gupta/pgremlin-playground/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+   and comment on it to say you are taking it. If someone has already claimed it, or a
+   pull request for it is open, pick another one.
 2. Make a branch from an up-to-date `main`, for example `git switch -c fix-open-range`.
 3. Write the test first. Add it to the test file for the module (`tests/test_ranges.py`
    for `src/unitext/ranges.py`, and so on), run `uv run pytest`, and watch it fail.
@@ -64,7 +66,8 @@ goblin app-create
 goblin fix Pushkal-Gupta/pgremlin-playground#N
 ```
 
-`goblin app-create` makes your own bot, which can write only to your forks. The
+`goblin app-create` makes your own bot, which can write only to your forks. `goblin init`
+looks for your clone under `~/Desktop`; pass `--scan <folder>` if it is elsewhere. The
 [README](README.md) walks through each step. pgremlin leaves claimed issues alone, so
 claim the issue in a comment before you start, as a person would. If you then want the
 change merged here, open the pull request yourself and disclose the AI use.
