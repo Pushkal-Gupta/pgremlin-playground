@@ -9,6 +9,8 @@ from unitext import slugify, unique_slug
         ("Hello, World!", "hello-world"),
         ("  many   spaces  ", "many-spaces"),
         ("Python 3.12 is out", "python-3-12-is-out"),
+        ("Crème brûlée", "creme-brulee"),
+        ("Éléphant café", "elephant-cafe"),
         ("---", ""),
         ("", ""),
         ("\ufb01ne print", "fine-print"),
@@ -31,7 +33,12 @@ def test_slugify_rejects_bad_separator(sep):
 
 @pytest.mark.parametrize(
     ("max_length", "slug"),
-    [(100, "the-quick-brown-fox"), (13, "the-quick"), (15, "the-quick-brown"), (2, "th")],
+    [
+        (100, "the-quick-brown-fox"),
+        (13, "the-quick"),
+        (15, "the-quick-brown"),
+        (2, "th"),
+    ],
 )
 def test_slugify_max_length(max_length, slug):
     assert slugify("The quick brown fox", max_length=max_length) == slug

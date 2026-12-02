@@ -22,9 +22,13 @@ def slugify(title: str, *, sep: str = "-", max_length: int | None = None) -> str
     """
     if not sep or any(ch.isalnum() for ch in sep):
         raise ValueError("sep must be non-empty punctuation")
-    text = unicodedata.normalize("NFKC", title)
+
+    text = unicodedata.normalize("NFKD", title)
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
     text = text.encode("ascii", "ignore").decode("ascii").lower()
+
     slug = re.sub(r"[^a-z0-9]+", sep, text).strip(sep)
+
     if max_length is not None and len(slug) > max_length:
         if max_length < 1:
             raise ValueError("max_length must be at least 1")
@@ -32,6 +36,7 @@ def slugify(title: str, *, sep: str = "-", max_length: int | None = None) -> str
         if slug[max_length : max_length + len(sep)] != sep and sep in cut:
             cut = cut[: cut.rindex(sep)]
         slug = cut.strip(sep)
+
     return slug
 
 
