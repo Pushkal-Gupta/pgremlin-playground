@@ -52,8 +52,17 @@ drafts it opens in forks of this repository show up on the issues they mention.
    as a draft in your fork, never here. GitHub then shows a "mentioned this" line on the
    issue.
 
-Please do not open pull requests against this repository with the fixes: the bugs are
-kept so the next person has something to try.
+## Fixing an issue yourself
+
+People are welcome here too, with or without pgremlin. To work on an issue:
+
+1. Comment on it to say you are taking it, so nobody else starts the same one.
+2. Fix it in your fork, add a test that fails before your change and passes after, and
+   open a pull request here that says `Closes #N`.
+
+pgremlin reads the same comments: before it starts, it checks whether someone has already
+claimed the issue or opened a pull request for it, and leaves that issue alone. When an
+issue is fixed, a new one takes its place over time, so there is always something to try.
 
 ## Working on the library by hand
 
