@@ -1,0 +1,34 @@
+# A PGoblin policy pack for this repository. Copy it to ~/.config/pgoblin/policy/ so that
+# `goblin fix Pushkal-Gupta/pgremlin-playground#N` knows how to set up, test and lint it.
+repo = "Pushkal-Gupta/pgremlin-playground"
+allowed = true
+dco = false
+default_branch = "main"
+title_pattern = '^\S'
+nudge_after_days = 7
+disclosure_location = "PR body"
+disclosure = "This change was prepared with an AI coding agent and checked by a person."
+forbidden_commit_trailers = ["Co-authored-by", "Assisted-by", "Generated-by"]
+notes = "A playground for trying pgremlin. Its issues are seeded bugs, open to anyone."
+
+[mend]
+agent_commands = [".venv/bin/ruff", ".venv/bin/python -m pytest"]
+test_roots = { "src/unitext/" = "tests/" }
+test_globs = ["tests/test_*.py"]
+
+[[mend.setup]]
+name = "uv-sync"
+argv = ["uv", "sync", "--frozen"]
+timeout = 600
+
+[[mend.test]]
+name = "pytest"
+argv = [".venv/bin/python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "--color=no", "{tests}"]
+
+[[mend.lint]]
+name = "ruff"
+argv = [".venv/bin/ruff", "check", "{py_files}"]
+
+[[mend.lint]]
+name = "ruff-format"
+argv = [".venv/bin/ruff", "format", "--check", "{py_files}"]
