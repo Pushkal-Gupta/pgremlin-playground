@@ -29,7 +29,12 @@ def test_truncate_rejects_tiny_width():
 
 @pytest.mark.parametrize(
     ("name", "out"),
-    [("ada lovelace", "AL"), ("Jean-Luc Picard", "JLP"), ("  ", ""), ("a b c d", "ABC")],
+    [
+        ("ada lovelace", "AL"),
+        ("Jean-Luc Picard", "JLP"),
+        ("  ", ""),
+        ("a b c d", "ABC"),
+    ],
 )
 def test_initials(name, out):
     assert initials(name) == out
@@ -43,6 +48,7 @@ def test_initials(name, out):
         (["dog", "cat"], ""),
         (["abc", "ab"], "ab"),
         (["", "abc"], ""),
+        ([], ""),  # New test: empty list
     ],
 )
 def test_common_prefix(strings, out):

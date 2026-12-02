@@ -50,6 +50,9 @@ def common_prefix(strings: Sequence[str]) -> str:
 
     With no strings at all there is nothing shared, and the result is "".
     """
+    if not strings:
+        return ""
+
     first = strings[0]
     for i, ch in enumerate(first):
         for other in strings[1:]:
